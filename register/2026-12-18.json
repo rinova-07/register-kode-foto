@@ -124,5 +124,22 @@
   "qty": "5.222",
   "shipment": "4520683873",
   "file": "TM_20261218_143104_686.jpg"
+ },
+ {
+  "id": "8244b7a0-0b18-44d7-8ee3-8d514ee1f4fa",
+  "kodeFoto": "KT-20261218-7Q36ME",
+  "kodeLokasi": "6P59R77X+83",
+  "kode": "6P59R77X+83",
+  "waktu": "2026-12-18T16:05:20+07:00",
+  "lat": -6.1866738,
+  "lng": 107.2977224,
+  "lokasiSumber": "gps",
+  "lokasiPada": "2026-12-18T16:05:07+07:00",
+  "alamat": "Gang Otoy, Amansari, Kec Rengasdengklok, Karawang, JawaBarat 41352",
+  "tkbm": "Hoerudin & Enjai",
+  "nopol": "L 8843 UN",
+  "qty": "5.222",
+  "shipment": "4520683873",
+  "file": "TM_20261218_160520_442.jpg"
  }
 ]
