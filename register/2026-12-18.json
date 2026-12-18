@@ -260,5 +260,39 @@
   "qty": "5.222",
   "shipment": "4520683873",
   "file": "TM_20261218_174941_515.jpg"
+ },
+ {
+  "id": "01c8c791-2f80-492e-8dfb-4aa80eaab245",
+  "kodeFoto": "KT-20261218-XTXV72",
+  "kodeLokasi": "6P59R77X+83",
+  "kode": "6P59R77X+83",
+  "waktu": "2026-12-18T17:49:51+07:00",
+  "lat": -6.1867417,
+  "lng": 107.2976663,
+  "lokasiSumber": "terakhir",
+  "lokasiPada": "2026-12-18T16:18:27+07:00",
+  "alamat": "Gang Otoy, Amansari, Kec Rengasdengklok, Karawang, JawaBarat 41352",
+  "tkbm": "Hoerudin & Enjai",
+  "nopol": "L 8843 UN",
+  "qty": "5.222",
+  "shipment": "4520683873",
+  "file": "TM_20261218_174951_161.jpg"
+ },
+ {
+  "id": "7130bc33-e5c7-45bf-98a2-9ac32ef3232d",
+  "kodeFoto": "KT-20261218-XEM6QQ",
+  "kodeLokasi": "6P59R77X+83",
+  "kode": "6P59R77X+83",
+  "waktu": "2026-12-18T17:50:06+07:00",
+  "lat": -6.1867417,
+  "lng": 107.2976663,
+  "lokasiSumber": "terakhir",
+  "lokasiPada": "2026-12-18T16:18:27+07:00",
+  "alamat": "Gang Otoy, Amansari, Kec Rengasdengklok, Karawang, JawaBarat 41352",
+  "tkbm": "Hoerudin & Enjai",
+  "nopol": "L 8843 UN",
+  "qty": "5.222",
+  "shipment": "4520683873",
+  "file": "TM_20261218_175004_819.jpg"
  }
 ]
