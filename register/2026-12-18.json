@@ -47,5 +47,18 @@
   "qty": "5.222",
   "shipment": "4520683873",
   "file": "TM_20261218_120329_175.jpg"
+ },
+ {
+  "id": "7cbf4f46-e5ea-4bba-b17c-2339c62ded5e",
+  "kode": "6P59P45G+Q5",
+  "waktu": "2026-12-18T12:03:33+07:00",
+  "lat": -6.2905249,
+  "lng": 107.1253813,
+  "alamat": "Wangunharja, Kec Cikarang Utara, Kab Bekasi, JawaBarat 17530",
+  "tkbm": "Hoerudin & Enjai",
+  "nopol": "L 8843 UN",
+  "qty": "5.222",
+  "shipment": "4520683873",
+  "file": "TM_20261218_120333_355.jpg"
  }
 ]
