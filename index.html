@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cek Kode Foto — RINOVA</title>
+<style>body{font-family:system-ui,sans-serif;background:#14101f;color:#fff;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#211a33;border-radius:18px;padding:20px}
+h1{margin:0 0 6px} .sub{color:#cbbfe8;font-size:14px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:0;font-size:18px;text-transform:uppercase}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#ffc400;font-weight:700;font-size:16px;margin-top:10px}
+iframe{width:100%;height:320px;border:0;border-radius:12px;margin-top:14px;display:none}
+#hasil{white-space:pre-wrap;margin-top:14px;line-height:1.55}
+a{color:#ffc400}</style></head><body><div class="card">
+<h1>Cek Kode Foto</h1>
+<p class="sub">Tempel kode foto dari kartu timemark. Cek publik tanpa token — dibaca dari register publik rinova-07/register-kode-foto.</p>
+<input id="kode" placeholder="Contoh 6P59P45F+GX" autocomplete="off">
+<button onclick="cek()">Cek Kode</button>
+<div id="hasil"></div><iframe id="peta"></iframe>
+<p class="sub">Kode menunjukkan lokasi + detail register, bukan bukti pemilik foto. Peta © OpenStreetMap.</p>
+</div><script>
+const REPO='rinova-07/register-kode-foto';
+function decodePlus(code){code=code.trim().toUpperCase().replace('+','');
+ const A='23456789CFGHJMPQRVWX';let lat=-90,lng=-180,place=20;
+ const pairs=Math.min(5,Math.floor(code.length/2));
+ for(let i=0;i<pairs;i++){const la=A.indexOf(code[2*i]),lo=A.indexOf(code[2*i+1]);
+  if(la<0||lo<0)return null;lat+=la*place;lng+=lo*place;place/=20}
+ let rl=place*20,rg=place*20;
+ if(code.length>10){let gl=rl,gg=rg;
+  for(let i=10;i<code.length;i++){const v=A.indexOf(code[i]);if(v<0)return null;
+   gl/=5;gg/=4;lat+=Math.floor(v/4)*gl;lng+=(v%4)*gg;rl=gl;rg=gg}}
+ return[lat+rl/2,lng+rg/2]}
+async function cek(){const kode=document.getElementById('kode').value.trim().toUpperCase();
+ const h=document.getElementById('hasil'),p=document.getElementById('peta');
+ if(!kode)return;h.textContent='Mencari '+kode+' ...';p.style.display='none';
+ let found=null;const d=new Date();
+ for(let i=0;i<31&&!found;i++){const ds=d.toISOString().slice(0,10);d.setDate(d.getDate()-1);
+  try{const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/HEAD/register/'+ds+'.json');
+   if(!r.ok)continue;const arr=await r.json();
+   found=arr.find(e=>(e.kode||'').toUpperCase()===kode)||null}catch(e){}}
+ const ll=found&&found.lat!=null?[found.lat,found.lng]:decodePlus(kode);
+ if(found){h.textContent='✓ Ketemu di register publik\nKode: '+found.kode+'\nWaktu: '+(found.waktu||'-')
+  +'\nAlamat: '+(found.alamat||'-')+'\nNama TKBM: '+(found.tkbm||'tidak tercatat (entri lama)')
+  +'\nNopol: '+(found.nopol||'-')+'\nJumlah Qty: '+(found.qty||'-')
+  +'\nNomor Shipment: '+(found.shipment||'-')+'\nFile: '+(found.file||'-');}
+ else h.textContent='Kode '+kode+' tidak ketemu di register publik 31 hari terakhir.'
+  +'\nCatatan: kode hanya menunjukkan lokasi jepret, bukan siapa pemilik fotonya.';
+ if(ll){const[lat,lng]=ll,b=0.01;
+  p.src='https://www.openstreetmap.org/export/embed.html?bbox='+(lng-b)+','+(lat-b)+','+(lng+b)+','+(lat+b)+'&layer=mapnik&marker='+lat+','+lng;
+  p.style.display='block';
+  h.textContent+='\nLokasi kode: '+lat.toFixed(6)+', '+lng.toFixed(6);}}
+document.getElementById('kode').addEventListener('keydown',e=>{if(e.key==='Enter')cek()});
+const q=new URLSearchParams(location.search).get('kode');
+if(q){document.getElementById('kode').value=q;cek()}
+</script></body></html>
