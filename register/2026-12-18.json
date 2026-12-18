@@ -107,5 +107,22 @@
   "qty": "5.222",
   "shipment": "4520683873",
   "file": "TM_20261218_142157_325.jpg"
+ },
+ {
+  "id": "ff3aadb3-8a55-49ae-8648-6ada7413da23",
+  "kodeFoto": "KT-20261218-HB9K43",
+  "kodeLokasi": "6P59P45G+H4",
+  "kode": "6P59P45G+H4",
+  "waktu": "2026-12-18T14:31:04+07:00",
+  "lat": -6.2910776,
+  "lng": 107.1252556,
+  "lokasiSumber": "terakhir",
+  "lokasiPada": "",
+  "alamat": "Jl Jababeka Ⅸ-B No.13, Wangunharja, Kec Cikarang Utara, Kab Bekasi, JawaBarat 17530",
+  "tkbm": "Hoerudin & Enjai",
+  "nopol": "L 8843 UN",
+  "qty": "5.222",
+  "shipment": "4520683873",
+  "file": "TM_20261218_143104_686.jpg"
  }
 ]
